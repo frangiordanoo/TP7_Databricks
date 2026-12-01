@@ -1,0 +1,21 @@
+id_producto,nombre,categoria,precio_lista,costo
+P001,Auriculares Bluetooth,Electrónica,45000.0,28980.82
+P002,Smartwatch,Electrónica,120000.0,83478.34
+P003,Teclado mecánico,Electrónica,60000.0,36645.02
+P004,Parlante portátil,Electrónica,55000.0,40010.28
+P005,Licuadora,Hogar,70000.0,44241.24
+P006,Aspiradora,Hogar,150000.0,103998.43
+P007,Juego de sábanas,Hogar,38000.0,22915.68
+P008,Cafetera,Hogar,90000.0,53913.0
+P009,Campera,Indumentaria,85000.0,60563.89
+P010,Zapatillas,Indumentaria,95000.0,61717.73
+P011,Remera,Indumentaria,18000.0,11397.14
+P012,Jean,Indumentaria,52000.0,36168.7
+P013,Cuaderno,Librería,6000.0,4455.9
+P014,Set de lapiceras,Librería,4500.0,2753.58
+P015,Mochila,Librería,40000.0,27632.48
+P016,Agenda,Librería,9000.0,5884.83
+P017,Pelota de fútbol,Deportes,28000.0,19495.62
+P018,Bicicleta rodado 29,Deportes,320000.0,239978.44
+P019,Set de pesas,Deportes,25000.0,14781.91
+P020,Colchoneta,Deportes,22000.0,15411.4

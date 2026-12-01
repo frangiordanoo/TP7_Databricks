@@ -1,0 +1,325 @@
+
+===== Celda 3 (py) =====
+Hola Databricks!
+Versión de Spark : 4.2.0
+Versión de Python: 3.11.0
+
+===== Celda 4 (sql) =====
++--------------------+----------+----+
+|saludo              |hoy       |suma|
++--------------------+----------+----+
+|Hola desde Spark SQL|2026-11-24|2   |
++--------------------+----------+----+
+
+
+===== Celda 6 (py) =====
+Entorno: local (fuera de Databricks) | archivos en tp7_local_datos
+
+===== Celda 8 (py) =====
+CSV generados en tp7_local_datos
+['productos.csv', 'sucursales.csv', 'ventas.csv']
+
+===== Celda 10 (py) =====
+Primeras filas de ventas:
++--------+----------+-----------+------------+--------+---------------+-------------+------------------+
+|id_venta|fecha     |id_producto|sucursal    |cantidad|precio_unitario|descuento_pct|medio_pago        |
++--------+----------+-----------+------------+--------+---------------+-------------+------------------+
+|V02132  |2024-04-10|P001       |Tucumán     |2       |45000.0        |15.0         |Tarjeta de débito |
+|V02348  |2024-12-25|P010       |Córdoba     |2       |95000.0        |NULL         |Transferencia     |
+|V00357  |2024-07-04|P007       |Rosario     |1       |38000.0        |5.0          |Tarjeta de crédito|
+|V02106  |2024-05-29|P014       |Buenos Aires|1       |4500.0         |0.0          |Tarjeta de débito |
+|V03043  |2024-02-17|P017       |Córdoba     |1       |28000.0        |0.0          |Efectivo          |
+|V04550  |2024-12-30|P012       |Rosario     |1       |52000.0        |15.0         |Efectivo          |
+|V03421  |2024-06-26|P004       |Córdoba     |1       |55000.0        |10.0         |Efectivo          |
+|V04519  |2024-11-16|P004       |Rosario     |3       |55000.0        |0.0          |Efectivo          |
+|V02880  |2024-06-13|P019       |Buenos Aires|2       |25000.0        |5.0          |Tarjeta de débito |
+|V00756  |2024-10-13|P018       |Córdoba     |2       |320000.0       |0.0          |Tarjeta de débito |
++--------+----------+-----------+------------+--------+---------------+-------------+------------------+
+
+root
+ |-- id_venta: string (nullable = true)
+ |-- fecha: date (nullable = true)
+ |-- id_producto: string (nullable = true)
+ |-- sucursal: string (nullable = true)
+ |-- cantidad: integer (nullable = true)
+ |-- precio_unitario: double (nullable = true)
+ |-- descuento_pct: double (nullable = true)
+ |-- medio_pago: string (nullable = true)
+
+Filas en ventas.csv: 5120
+
+===== Celda 11 (py) =====
+productos:
++-----------+---------------------+------------+------------+---------+
+|id_producto|nombre               |categoria   |precio_lista|costo    |
++-----------+---------------------+------------+------------+---------+
+|P001       |Auriculares Bluetooth|Electrónica |45000.0     |28980.82 |
+|P002       |Smartwatch           |Electrónica |120000.0    |83478.34 |
+|P003       |Teclado mecánico     |Electrónica |60000.0     |36645.02 |
+|P004       |Parlante portátil    |Electrónica |55000.0     |40010.28 |
+|P005       |Licuadora            |Hogar       |70000.0     |44241.24 |
+|P006       |Aspiradora           |Hogar       |150000.0    |103998.43|
+|P007       |Juego de sábanas     |Hogar       |38000.0     |22915.68 |
+|P008       |Cafetera             |Hogar       |90000.0     |53913.0  |
+|P009       |Campera              |Indumentaria|85000.0     |60563.89 |
+|P010       |Zapatillas           |Indumentaria|95000.0     |61717.73 |
+|P011       |Remera               |Indumentaria|18000.0     |11397.14 |
+|P012       |Jean                 |Indumentaria|52000.0     |36168.7  |
+|P013       |Cuaderno             |Librería    |6000.0      |4455.9   |
+|P014       |Set de lapiceras     |Librería    |4500.0      |2753.58  |
+|P015       |Mochila              |Librería    |40000.0     |27632.48 |
+|P016       |Agenda               |Librería    |9000.0      |5884.83  |
+|P017       |Pelota de fútbol     |Deportes    |28000.0     |19495.62 |
+|P018       |Bicicleta rodado 29  |Deportes    |320000.0    |239978.44|
+|P019       |Set de pesas         |Deportes    |25000.0     |14781.91 |
+|P020       |Colchoneta           |Deportes    |22000.0     |15411.4  |
++-----------+---------------------+------------+------------+---------+
+
+sucursales:
++------------+------+
+|sucursal    |region|
++------------+------+
+|Buenos Aires|AMBA  |
+|Córdoba     |Centro|
+|Rosario     |Centro|
+|Mendoza     |Cuyo  |
+|Tucumán     |NOA   |
++------------+------+
+
+
+===== Celda 13 (py) =====
+
+===== Celda 14 (sql) =====
++-----+-------------+---------------+-------------+------------+
+|filas|ids_distintos|filas_repetidas|primera_fecha|ultima_fecha|
++-----+-------------+---------------+-------------+------------+
+|5120 |5000         |120            |2024-01-01   |2024-12-31  |
++-----+-------------+---------------+-------------+------------+
+
+
+===== Celda 15 (sql) =====
++--------+-----+-----------+--------+--------+---------------+-------------+----------+-----------------+
+|id_venta|fecha|id_producto|sucursal|cantidad|precio_unitario|descuento_pct|medio_pago|cantidad_invalida|
++--------+-----+-----------+--------+--------+---------------+-------------+----------+-----------------+
+|0       |0    |0          |0       |52      |154            |104          |150       |25               |
++--------+-----+-----------+--------+--------+---------------+-------------+----------+-----------------+
+
+
+===== Celda 16 (sql) =====
++------------+------+--------+
+|sucursal    |ventas|unidades|
++------------+------+--------+
+|Buenos Aires|1777  |2841    |
+|Córdoba     |1144  |1820    |
+|Rosario     |888   |1407    |
+|Mendoza     |691   |1118    |
+|Tucumán     |620   |971     |
++------------+------+--------+
+
+
+===== Celda 17 (sql) =====
++------------------+------+
+|medio_pago        |ventas|
++------------------+------+
+|Efectivo          |1011  |
+|Tarjeta de débito |1003  |
+|Tarjeta de crédito|994   |
+|Mercado Pago      |986   |
+|Transferencia     |976   |
+|NULL              |150   |
++------------------+------+
+
+
+===== Celda 20 (py) =====
+Filas iniciales: 5120 | sin duplicados: 5000 | duplicados eliminados: 120
+id_venta que siguen repetidos: 0
+
+===== Celda 21 (py) =====
+Nulos por columna (después de quitar duplicados):
++--------+-----+-----------+--------+--------+---------------+-------------+----------+
+|id_venta|fecha|id_producto|sucursal|cantidad|precio_unitario|descuento_pct|medio_pago|
++--------+-----+-----------+--------+--------+---------------+-------------+----------+
+|0       |0    |0          |0       |50      |150            |100          |150       |
++--------+-----+-----------+--------+--------+---------------+-------------+----------+
+
+Filas descartadas por cantidad nula o inválida: 75 | quedan 4925
+
+===== Celda 22 (py) =====
+Ventas sin producto o sin región asociados tras el join: 0
++------------+-----------+--------+----------+--------+---------------+-------------+------------------+---------------------+-----------+------------+--------+------+
+|sucursal    |id_producto|id_venta|fecha     |cantidad|precio_unitario|descuento_pct|medio_pago        |nombre               |categoria  |precio_lista|costo   |region|
++------------+-----------+--------+----------+--------+---------------+-------------+------------------+---------------------+-----------+------------+--------+------+
+|Tucumán     |P001       |V02132  |2024-04-10|2       |45000.0        |15.0         |Tarjeta de débito |Auriculares Bluetooth|Electrónica|45000.0     |28980.82|NOA   |
+|Rosario     |P007       |V00357  |2024-07-04|1       |38000.0        |5.0          |Tarjeta de crédito|Juego de sábanas     |Hogar      |38000.0     |22915.68|Centro|
+|Buenos Aires|P005       |V03642  |2024-12-30|1       |70000.0        |15.0         |Transferencia     |Licuadora            |Hogar      |70000.0     |44241.24|AMBA  |
+|Buenos Aires|P020       |V00451  |2024-01-22|1       |22000.0        |10.0         |Tarjeta de crédito|Colchoneta           |Deportes   |22000.0     |15411.4 |AMBA  |
+|Mendoza     |P013       |V01529  |2024-09-27|2       |6000.0         |15.0         |Efectivo          |Cuaderno             |Librería   |6000.0      |4455.9  |Cuyo  |
++------------+-----------+--------+----------+--------+---------------+-------------+------------------+---------------------+-----------+------------+--------+------+
+
+
+===== Celda 23 (py) =====
+Nulos por columna en el dataset final:
++--------+-----+---+---------+----------+--------+------+-----------+------+---------+--------+---------------+-------------+------------+-------+-----------+------+----------+
+|id_venta|fecha|mes|trimestre|dia_semana|sucursal|region|id_producto|nombre|categoria|cantidad|precio_unitario|descuento_pct|precio_final|ingreso|costo_total|margen|medio_pago|
++--------+-----+---+---------+----------+--------+------+-----------+------+---------+--------+---------------+-------------+------------+-------+-----------+------+----------+
+|0       |0    |0  |0        |0         |0       |0     |0          |0     |0        |0       |0              |0            |0           |0      |0          |0     |0         |
++--------+-----+---+---------+----------+--------+------+-----------+------+---------+--------+---------------+-------------+------------+-------+-----------+------+----------+
+
+Filas finales: 4925
++--------+----------+---+---------+----------+------------+------+-----------+---------------------+------------+--------+---------------+-------------+------------+-------+-----------+--------+------------------+
+|id_venta|fecha     |mes|trimestre|dia_semana|sucursal    |region|id_producto|nombre               |categoria   |cantidad|precio_unitario|descuento_pct|precio_final|ingreso|costo_total|margen  |medio_pago        |
++--------+----------+---+---------+----------+------------+------+-----------+---------------------+------------+--------+---------------+-------------+------------+-------+-----------+--------+------------------+
+|V02132  |2024-04-10|4  |2        |Wed       |Tucumán     |NOA   |P001       |Auriculares Bluetooth|Electrónica |2       |45000.0        |15.0         |38250.0     |76500.0|57961.64   |18538.36|Tarjeta de débito |
+|V00357  |2024-07-04|7  |3        |Thu       |Rosario     |Centro|P007       |Juego de sábanas     |Hogar       |1       |38000.0        |5.0          |36100.0     |36100.0|22915.68   |13184.32|Tarjeta de crédito|
+|V03642  |2024-12-30|12 |4        |Mon       |Buenos Aires|AMBA  |P005       |Licuadora            |Hogar       |1       |70000.0        |15.0         |59500.0     |59500.0|44241.24   |15258.76|Transferencia     |
+|V00451  |2024-01-22|1  |1        |Mon       |Buenos Aires|AMBA  |P020       |Colchoneta           |Deportes    |1       |22000.0        |10.0         |19800.0     |19800.0|15411.4    |4388.6  |Tarjeta de crédito|
+|V01529  |2024-09-27|9  |3        |Fri       |Mendoza     |Cuyo  |P013       |Cuaderno             |Librería    |2       |6000.0         |15.0         |5100.0      |10200.0|8911.8     |1288.2  |Efectivo          |
+|V00072  |2024-12-23|12 |4        |Mon       |Córdoba     |Centro|P015       |Mochila              |Librería    |2       |40000.0        |0.0          |40000.0     |80000.0|55264.96   |24735.04|Tarjeta de crédito|
+|V01431  |2024-05-15|5  |2        |Wed       |Tucumán     |NOA   |P015       |Mochila              |Librería    |1       |40000.0        |0.0          |40000.0     |40000.0|27632.48   |12367.52|Tarjeta de débito |
+|V03147  |2024-04-07|4  |2        |Sun       |Buenos Aires|AMBA  |P011       |Remera               |Indumentaria|2       |18000.0        |20.0         |14400.0     |28800.0|22794.28   |6005.72 |Mercado Pago      |
+|V01312  |2024-09-21|9  |3        |Sat       |Rosario     |Centro|P002       |Smartwatch           |Electrónica |1       |120000.0       |20.0         |96000.0     |96000.0|83478.34   |12521.66|Efectivo          |
+|V04859  |2024-06-15|6  |2        |Sat       |Tucumán     |NOA   |P001       |Auriculares Bluetooth|Electrónica |1       |45000.0        |10.0         |40500.0     |40500.0|28980.82   |11519.18|Mercado Pago      |
++--------+----------+---+---------+----------+------------+------+-----------+---------------------+------------+--------+---------------+-------------+------------+-------+-----------+--------+------------------+
+
+
+===== Celda 24 (py) =====
+Ventas con ingreso >= $300.000: 117
+Electrónica con tarjeta de crédito en el 4.º trimestre: 30
++--------+----------+------------+---------------------+--------+--------+
+|id_venta|fecha     |sucursal    |nombre               |cantidad|ingreso |
++--------+----------+------------+---------------------+--------+--------+
+|V00177  |2024-10-09|Buenos Aires|Teclado mecánico     |3       |180000.0|
+|V04063  |2024-11-28|Tucumán     |Auriculares Bluetooth|2       |85500.0 |
+|V00313  |2024-10-25|Buenos Aires|Parlante portátil    |2       |110000.0|
+|V01049  |2024-12-25|Rosario     |Teclado mecánico     |3       |180000.0|
+|V01282  |2024-10-22|Córdoba     |Teclado mecánico     |1       |54000.0 |
++--------+----------+------------+---------------------+--------+--------+
+
+
+===== Celda 25 (py) =====
+Por categoría:
++------------+------+--------+-------------+-------------+----------+
+|categoria   |ventas|unidades|ingreso_total|margen_total |margen_pct|
++------------+------+--------+-------------+-------------+----------+
+|Hogar       |629   |1023    |7.30519E7    |2.226350471E7|30.5      |
+|Electrónica |684   |1110    |6.7909E7     |1.90846092E7 |28.1      |
+|Deportes    |902   |1440    |6.587945E7   |1.532451302E7|23.3      |
+|Indumentaria|814   |1327    |6.24792E7    |1.673114714E7|26.8      |
+|Librería    |1896  |3081    |2.7781375E7  |7526261.91   |27.1      |
++------------+------+--------+-------------+-------------+----------+
+
+Por mes:
++---+------+-------------+------------+
+|mes|ventas|ingreso_total|margen_total|
++---+------+-------------+------------+
+|1  |332   |2.13605E7    |5892113.12  |
+|2  |328   |2.1097675E7  |5711322.46  |
+|3  |366   |2.0921775E7  |5691214.91  |
+|4  |390   |2.39311E7    |6769508.35  |
+|5  |377   |2.1563E7     |5923955.32  |
+|6  |411   |2.49532E7    |6531214.57  |
+|7  |435   |2.9770425E7  |7589806.9   |
+|8  |354   |2.0002525E7  |5673844.13  |
+|9  |402   |2.4334975E7  |6516391.81  |
+|10 |426   |2.60484E7    |7055302.06  |
+|11 |514   |2.8972925E7  |8186623.36  |
+|12 |590   |3.4144425E7  |9388738.99  |
++---+------+-------------+------------+
+
+Por sucursal:
++------+------------+------+-------------+
+|region|sucursal    |ventas|ingreso_total|
++------+------------+------+-------------+
+|AMBA  |Buenos Aires|1711  |9.76207E7    |
+|Centro|Córdoba     |1101  |6.5412925E7  |
+|Centro|Rosario     |851   |5.3778775E7  |
+|Cuyo  |Mendoza     |666   |4.1702975E7  |
+|NOA   |Tucumán     |596   |3.858555E7   |
++------+------------+------+-------------+
+
+Top 5 productos:
++-------------------+------------+--------+-------------+
+|nombre             |categoria   |unidades|ingreso_total|
++-------------------+------------+--------+-------------+
+|Bicicleta rodado 29|Deportes    |120     |3.5216E7     |
+|Aspiradora         |Hogar       |203     |2.826E7      |
+|Smartwatch         |Electrónica |204     |2.2992E7     |
+|Zapatillas         |Indumentaria|220     |1.93135E7    |
+|Campera            |Indumentaria|240     |1.87255E7    |
++-------------------+------------+--------+-------------+
+
+
+===== Celda 28 (py) =====
+Tablas Delta creadas:
++--------------------+
+|tableName           |
++--------------------+
+|ventas_limpias      |
+|ventas_por_categoria|
+|ventas_por_mes      |
+|ventas_por_sucursal |
++--------------------+
+
+
+===== Celda 29 (py) =====
+Filas leídas desde Delta: 4925
++--------+----------+---+---------+----------+------------+------+-----------+---------------------+-----------+--------+---------------+-------------+------------+-------+-----------+--------+------------------+
+|id_venta|fecha     |mes|trimestre|dia_semana|sucursal    |region|id_producto|nombre               |categoria  |cantidad|precio_unitario|descuento_pct|precio_final|ingreso|costo_total|margen  |medio_pago        |
++--------+----------+---+---------+----------+------------+------+-----------+---------------------+-----------+--------+---------------+-------------+------------+-------+-----------+--------+------------------+
+|V02132  |2024-04-10|4  |2        |Wed       |Tucumán     |NOA   |P001       |Auriculares Bluetooth|Electrónica|2       |45000.0        |15.0         |38250.0     |76500.0|57961.64   |18538.36|Tarjeta de débito |
+|V00357  |2024-07-04|7  |3        |Thu       |Rosario     |Centro|P007       |Juego de sábanas     |Hogar      |1       |38000.0        |5.0          |36100.0     |36100.0|22915.68   |13184.32|Tarjeta de crédito|
+|V03642  |2024-12-30|12 |4        |Mon       |Buenos Aires|AMBA  |P005       |Licuadora            |Hogar      |1       |70000.0        |15.0         |59500.0     |59500.0|44241.24   |15258.76|Transferencia     |
+|V00451  |2024-01-22|1  |1        |Mon       |Buenos Aires|AMBA  |P020       |Colchoneta           |Deportes   |1       |22000.0        |10.0         |19800.0     |19800.0|15411.4    |4388.6  |Tarjeta de crédito|
+|V01529  |2024-09-27|9  |3        |Fri       |Mendoza     |Cuyo  |P013       |Cuaderno             |Librería   |2       |6000.0         |15.0         |5100.0      |10200.0|8911.8     |1288.2  |Efectivo          |
++--------+----------+---+---------+----------+------------+------+-----------+---------------------+-----------+--------+---------------+-------------+------------+-------+-----------+--------+------------------+
+
+
+===== Celda 30 (sql) =====
++------+------------------------------------+------------------------------------+-----------+-------------------------------------------------------------------------------------+-----------------------+-----------------------+----------------+-----------------+--------+-----------+----------+----------------+----------------+------------------------+
+|format|id                                  |name                                |description|location                                                                             |createdAt              |lastModified           |partitionColumns|clusteringColumns|numFiles|sizeInBytes|properties|minReaderVersion|minWriterVersion|tableFeatures           |
++------+------------------------------------+------------------------------------+-----------+-------------------------------------------------------------------------------------+-----------------------+-----------------------+----------------+-----------------+--------+-----------+----------+----------------+----------------+------------------------+
+|delta |c27415c3-605f-4018-8e93-1a91073ecc80|spark_catalog.default.ventas_limpias|NULL       |file:/C:/Users/frann/AppData/Local/Temp/tp7_trabajo_nzk6vwbx/warehouse/ventas_limpias|2026-11-24 22:08:12.669|2026-11-24 22:08:18.764|[]              |[]               |1       |85579      |{}        |1               |2               |[appendOnly, invariants]|
++------+------------------------------------+------------------------------------+-----------+-------------------------------------------------------------------------------------+-----------------------+-----------------------+----------------+-----------------+--------+-----------+----------+----------------+----------------+------------------------+
+
+
+===== Celda 32 (py) =====
+OK    - misma cantidad de filas
+OK    - mismas columnas y tipos de dato
+OK    - mismo ingreso total
+OK    - mismo margen total
+OK    - contenido idéntico fila a fila (exceptAll)
+OK    - id_venta único (sin duplicados)
+OK    - sin nulos en ninguna columna
+OK    - cantidad siempre > 0
+OK    - ingreso = cantidad x precio_final
+
+Todas las validaciones OK
+
+===== Celda 34 (py) =====
+Filas antes: 4925 | después del DELETE: 4329 | versión 0 (time travel): 4925
+Filas tras RESTORE: 4925 | coincide con el original: True
+
+===== Celda 35 (sql) =====
++-------+-----------------------+------+--------+---------------------------------+----------------------------------------------------------------------------------------------+----+--------+---------+-----------+--------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------+-----------------------------------+
+|version|timestamp              |userId|userName|operation                        |operationParameters                                                                           |job |notebook|clusterId|readVersion|isolationLevel|isBlindAppend|operationMetrics                                                                                                                                                                                                                                                                                                                     |userMetadata|engineInfo                         |
++-------+-----------------------+------+--------+---------------------------------+----------------------------------------------------------------------------------------------+----+--------+---------+-----------+--------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------+-----------------------------------+
+|2      |2026-11-24 22:09:46.467|NULL  |NULL    |RESTORE                          |{version -> 0, timestamp -> NULL}                                                             |NULL|NULL    |NULL     |1          |Serializable  |false        |{numRestoredFiles -> 1, removedFilesSize -> 76192, numRemovedFiles -> 1, restoredFilesSize -> 85579, numOfFilesAfterRestore -> 1, tableSizeAfterRestore -> 85579}                                                                                                                                                                    |NULL        |Apache-Spark/4.2.0 Delta-Lake/4.4.1|
+|1      |2026-11-24 22:09:17.216|NULL  |NULL    |DELETE                           |{predicate -> ["(sucursal#6803 = Tucumán)"]}                                                  |NULL|NULL    |NULL     |0          |Serializable  |false        |{numRemovedFiles -> 1, numRemovedBytes -> 85579, numCopiedRows -> 4329, numDeletionVectorsAdded -> 0, executionTimeMs -> 3925, numDeletionVectorsUpdated -> 0, numAddedFiles -> 1, numDeletionVectorsRemoved -> 0, numAddedChangeFiles -> 0, numDeletedRows -> 596, scanTimeMs -> 3399, numAddedBytes -> 76192, rewriteTimeMs -> 523}|NULL        |Apache-Spark/4.2.0 Delta-Lake/4.4.1|
+|0      |2026-11-24 22:09:05.54 |NULL  |NULL    |CREATE OR REPLACE TABLE AS SELECT|{partitionBy -> [], clusterBy -> [], description -> NULL, isManaged -> true, properties -> {}}|NULL|NULL    |NULL     |NULL       |Serializable  |false        |{numFiles -> 1, numRemovedFiles -> 0, numRemovedBytes -> 0, numOutputRows -> 4925, numOutputBytes -> 85579}                                                                                                                                                                                                                          |NULL        |Apache-Spark/4.2.0 Delta-Lake/4.4.1|
++-------+-----------------------+------+--------+---------------------------------+----------------------------------------------------------------------------------------------+----+--------+---------+-----------+--------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------+-----------------------------------+
+
+
+===== Celda 37 (py) =====
+
+===== Celda 38 (py) =====
+
+===== Celda 39 (py) =====
+
+===== Celda 41 (py) =====
+Ingreso total 2024: $297 millones
+- La categoría que más ingresa es Hogar: $73 M (25% del total).
+- La de mayor margen porcentual es Hogar (30%).
+- Mes pico: Dic ($34 M); mes más bajo: Ago ($20 M).
+- Noviembre y diciembre concentran el 21% del ingreso anual (dos meses = 17% si fuera parejo).
+- La sucursal líder es Buenos Aires con el 33% del ingreso.
+- El producto con más ingresos es Bicicleta rodado 29 (Deportes).

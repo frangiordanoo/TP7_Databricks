@@ -1,0 +1,17 @@
+# Material de estudio y archivos de entrega que no van al repo
+TP7_Guia_para_explicar_el_codigo.*
+TP7_Resumen_teoria_y_decisiones.*
+TP7_Databricks_entrega.zip
+TP7_Databricks_Capturas.docx
+
+# Entornos y temporales
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.jar
+*.class
+~$*
+presentacion/build_guia.py
+presentacion/build_resumen.py
+presentacion/build_deck.js
